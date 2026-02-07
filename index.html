@@ -3,75 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rose Day</title>
+    <title>Happy Rose Day!</title>
     <style>
         body {
             margin: 0;
-            height: 100vh;
             overflow: hidden;
-            background: url('https://example.com/your-background-image.jpg') no-repeat center center fixed;
-            background-size: cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-family: 'Arial', sans-serif;
+            background-color: #fdf0e6;
+            font-family: Arial, sans-serif;
         }
         #falling-petals {
             position: absolute;
+            top: 0;
             width: 100%;
             height: 100%;
-            overflow: hidden;
             pointer-events: none;
         }
         .petal {
+            width: 15px;
+            height: 15px;
             position: absolute;
-            top: -10%;
-            opacity: 0.8;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUA
+AABMCAYAAABd7ZgyAAAAAXNSR0IArs4c6QAAABxpRE9UAAAAJ9y3FfwAAAABJRU5ErkJggg=='); /* Base64 encoded rose image */
+            background-size: cover;
             animation: fall linear infinite;
         }
         @keyframes fall {
-            to { transform: translateY(100vh); }
+            0% { top: -10%; }
+            100% { top: 100%; }
         }
-        .runaway-btn {
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            background: red;
-            border: none;
-            padding: 10px 20px;
-            font-size: 20px;
-            cursor: pointer;
+        .hidden {
+            display: none;
         }
-        #quote {
-            position: absolute;
-            text-align: center;
-            bottom: 40%;
+        #yes-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            font-size: 24px;
+            height: 100%;
+            background: rgba(255, 192, 203, 0.9);
+            color: #d50000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            text-align: center;
         }
     </style>
 </head>
 <body>
     <div id="falling-petals"></div>
-    <div id="quote">"Love is not what you say. Love is what you do. - Unknown"</div>
-    <button class="runaway-btn" onclick="alert('NO! I love you, Priya!')">NO</button>
+    <div id="yes-screen"><div>Happy Rose Day Priya!💖<br>"Love is like a rose; it blooms beautifully but fades away."</div></div>
+    <button id="no-button" style="display: block; margin: 20px auto; padding: 10px 20px; font-size: 20px;">No</button>
     <audio autoplay loop>
-        <source src="https://example.com/your-background-music.mp3" type="audio/mpeg">
+        <source src="data:audio/mpeg;base64,//uQZCz6a/3QkIchmBgYAAAAAA" type="audio/mpeg"> <!-- Base64 encoded audio -->
         Your browser does not support the audio tag.
     </audio>
     <script>
         function createPetals() {
-            const petalCount = 30;
-            for (let i = 0; i < petalCount; i++) {
+            const petalsContainer = document.getElementById('falling-petals');
+            for (let i = 0; i < 20; i++) {
                 const petal = document.createElement('div');
-                petal.className = 'petal';
+                petal.classList.add('petal');
                 petal.style.left = Math.random() * 100 + 'vw';
-                petal.style.animationDuration = Math.random() * 3 + 2 + 's';
-                document.getElementById('falling-petals').appendChild(petal);
+                petal.style.animationDuration = 2 + Math.random() * 3 + 's';
+                petalsContainer.appendChild(petal);
+                petal.addEventListener('animationend', () => petal.remove());
             }
         }
-        createPetals();
+
+        document.getElementById('no-button').addEventListener('click', () => {
+            document.getElementById('yes-screen').classList.remove('hidden');
+            createPetals();
+            document.getElementById('no-button').style.display = 'none';
+        });
     </script>
 </body>
 </html>
